@@ -14,6 +14,8 @@ Set `White.max_steps=160`; reset after each 20 counted seat interactions, before
 
 Private-only test interactions may add model calls within a seat interaction. They do not consume additional seat steps or independently trigger resets. Both roles/conditions use the same clock. Stop describing B as total tool-using model turns or equal total computation. Record seat calls, worker-model calls, private/test calls, tool calls, tokens, cache usage and known/unknown costs separately.
 
+Both conditions receive the identical user-message reminder on every seat call, starting with the first: `Continue the task. N framework steps remain.` N includes the impending step (160 initially, 1 on the last allowed step). The reminder sits after fixed inputs/current summary and before dynamic history; earlier reminders do not accumulate. Private interactions within a seat call retain the same allowance. This matches budget information across full-context and reset conditions; primary summary inputs still exclude this reminder.
+
 ## Resource limits
 
 No stack of cumulative token, dollar and elapsed-time limits has been adopted. These are optional operational backstops, not necessary experimental budgets. A configured native message limit can bound each growing private-tool sequence; together with the finite number of seat steps, that can provide a finite bound without a bespoke cumulative counter. Inspect checks current conversation length, so its message limit is not itself a cumulative count across resets.
