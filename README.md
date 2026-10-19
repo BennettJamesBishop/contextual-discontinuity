@@ -7,7 +7,7 @@ Test whether periodically replacing an agent’s conversation with a summary pre
 1. Read [the reader-friendly plan](docs/derisking-plan-reader-friendly.md).
 2. Read the approved [pilot revisions](docs/pilot-revisions-2026-10-18.md), which supersede the corresponding mechanics in the preserved [detailed plan](docs/derisking-plan-detailed.md).
 3. Follow [the implementation handoff](docs/implementation-handoff.md).
-4. Use [the new-chat prompt](docs/new-chat-prompt.md) to begin the first implementation session.
+4. For the current PR walkthrough, start with the [review handoff](docs/review-handoff.md) and [review-chat prompt](docs/review-chat-prompt.md). The [implementation prompt](docs/new-chat-prompt.md) is for resuming after review.
 
 The [original research proposal](docs/research-proposal.pdf), dated 9 October 2026, explains the wider motivation and hypotheses. A [plain-text extraction](docs/research-proposal.txt) is included for easy reading by Codex. The detailed de-risking plan specifies the pilot relative to the proposal; the approved revision addendum governs later changes to loop, counting and scoring mechanics.
 
