@@ -1,0 +1,10 @@
+{
+  "original_filename": "contextual_discontinuity_proposal.pdf",
+  "proposal_date": "2026-10-09",
+  "copied_on": "2026-10-18",
+  "sha256": "6d7c74069a2a01e46b8e1be1643aabbd20cdd51dd0da108621371fb97f5beb91",
+  "pdf": "../research-proposal.pdf",
+  "text_extraction": "../research-proposal.txt",
+  "role": "Original proposal reviewed in the planning conversation; research background. The current detailed de-risking plan specifies the pilot.",
+  "note": "PDF copied unchanged. Text extracted with pdftotext -layout; PDF is authoritative for original formatting."
+}

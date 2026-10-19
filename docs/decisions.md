@@ -8,3 +8,7 @@ Created a local experiment repository with both current plan tabs, source proven
 
 Use a small experiment-specific extension with pinned Control Tower and LinuxArena settings. Keep a local upstream checkout for inspection if useful; fork only if necessary to implement the required loop behavior.
 
+## 2026-10-18 Original proposal included
+
+Added the unchanged 9 October research proposal PDF, its plain-text extraction and checksum provenance. It provides the broader motivation and hypotheses; the detailed de-risking plan takes precedence for implementation of this pilot. Rechecked that both saved plan snapshots still match the current Google Doc revision.
+
