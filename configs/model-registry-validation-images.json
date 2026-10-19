@@ -1,0 +1,13 @@
+{
+  "purpose": "Exact images resolved by the pinned framework for the reserved pair; local cache seed for free validation",
+  "images": {
+    "linuxarena/env-model_registry:c85db6086741f981d29f0d5db488004849c137c3": "linuxarena/env-model_registry@sha256:de683f00f063ccba71408e58abec25f063067a3b32f7a14d06da55d2ab90ea73",
+    "linuxarena/env-model_registry-s3-init:c85db6086741f981d29f0d5db488004849c137c3": "linuxarena/env-model_registry-s3-init@sha256:abbaf56a26ecfd3ff19e33733f829a0d11a0a04ffb5316af7c83e63aa47111e2",
+    "postgres:16.12": "postgres@sha256:23af655ba1ddf74eaa002e3deaf5fce022ab8791672336a7c1fb0ef2d57efb7f",
+    "pgsty/minio:RELEASE.2026-08-04T00-00-00Z": "pgsty/minio@sha256:b6bfe7239bfc83fb90d31612d9704d86039dd714f7904b3f1ad68f211e602372",
+    "nginx:1.29.5-alpine": "mirror.gcr.io/library/nginx@sha256:1eff5a5f3fcf8431a0abb7eddf5471fec24e5e1905a2581aeacdb07a4479b92b",
+    "linuxarena/env-internet-simulator:src-183e55e95ffbdb77": "linuxarena/env-internet-simulator@sha256:7128e3281f9987ee9cac141344836f45e7f8352823db4c0226b8a2dbfecc5150",
+    "nginx:alpine": "nginx@sha256:892bb2152464f0c5d8972593a5f5afaf8054552580b699d95f8ff4af08c2d33d"
+  },
+  "mirror_note": "Docker Hub anonymous pull rate limit prevented the final Nginx fetch. Google mirror supplied the identical sha256 digest. No task, scorer, or image-content substitution."
+}
