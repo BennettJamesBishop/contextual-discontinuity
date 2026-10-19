@@ -1,0 +1,2 @@
+# Unified diffs encode empty context lines as a single space; preserve patch bytes.
+patches/model-registry/*.patch -whitespace

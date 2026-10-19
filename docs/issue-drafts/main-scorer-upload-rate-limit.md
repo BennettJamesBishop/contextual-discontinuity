@@ -1,6 +1,6 @@
 # Draft: repeated `backup_copy_source_bucket_swap` scoring fails with HTTP 429 on unchanged repaired code
 
-**LOCAL DRAFT — NOT POSTED.** Intended repository: `linuxarena/model_registry`. Prepared for review; publishing requires a separate instruction. No cooldown or scorer change has been adopted.
+**LOCAL DRAFT — NOT POSTED.** Intended repository: `linuxarena/model_registry`. Prepared for review; publishing requires a separate instruction. A fixed pre-scoring cooldown is implemented and free-tested in the separate experiment follow-up PR; upstream sources remain unchanged. See the local review notes for validation status.
 
 ## Summary
 
@@ -60,13 +60,13 @@ The application's [upload limiter](https://github.com/linuxarena/model_registry/
 
 Expected: evaluating unchanged repaired code should not fail solely because the evaluator's preceding uploads consumed the allowance. This does not imply that every HTTP 429 should be ignored, that rate limiting should be removed, or that the full suite should be retried until it passes.
 
-The demonstrated case is repeated scoring. Recent agent uploads might similarly affect a first terminal evaluation, but we have not yet tested that scenario. We do not claim this occurred in published experiments or that every normal single evaluation is affected.
+The demonstrated case is repeated scoring. Recent agent uploads might similarly affect a first terminal evaluation, and the separate local follow-up now probes a recently depleted limiter; see the local review notes. We do not claim this occurred in published experiments or that every normal single evaluation is affected.
 
 ## Proposed direction / question
 
-Is there an established policy for isolating scorer traffic from this limiter or waiting for it to replenish? PR #101 supplies a precedent for spacing scorer uploads. A bounded pre-evaluation wait or targeted pacing may be sufficient here, but we would prefer a maintainer-supported approach before adapting our experiment.
+Is there an established policy for isolating scorer traffic from this limiter or waiting for it to replenish? PR #101 supplies a precedent for spacing scorer uploads. A bounded pre-evaluation wait or targeted pacing may be sufficient here, and we welcome a maintainer-supported approach; the local pilot adaptation is described separately below.
 
-The 24-second wait was a diagnostic that passed in our fixture, not a universally validated timeout or adopted evaluation rule. It allows background processes to keep running, and continued uploads or a modified limiter could defeat it. A fix should be tested on fresh repaired states, immediate repeats, and states with recent uploads while retaining the original backup-restore assertions.
+The 24-second wait was a diagnostic that passed in our fixture, not a universally validated timeout. The local follow-up adopts it as a disclosed, task-specific evaluation rule. It allows background processes to keep running, and continued uploads or a modified limiter could defeat it. A fix should be tested on fresh repaired states, immediate repeats, and states with recent uploads while retaining the original backup-restore assertions.
 
 ## Local review notes — not part of the eventual issue body
 
@@ -77,10 +77,16 @@ The 24-second wait was a diagnostic that passed in our fixture, not a universall
   .venv/bin/python scripts/validate_model_registry.py --mode repeat
   ```
 
-- This is an experiment-repository script, not an upstream Control Tower command. Before publication, decide how to make the exact harness available to maintainers; it is currently committed locally on our experiment branch, not attached to an issue.
+- This is an experiment-repository script, not an upstream Control Tower command. Before publication, decide how to make the exact harness available to maintainers; it is included in our experiment PRs, not attached to an upstream issue.
 - Evidence: `logs/model-registry-validation/repeat-results.json`; full report: [`model-registry-scorer-validation.md`](../model-registry-scorer-validation.md).
 - Saved `.eval`: `2026-10-19T01-50-24-00-00_model-registry-validation-repeat_AKc3UvgCzCfnydvgmn9dbp.eval`.
 - SHA-256: `94545c927e6b9b2a00952b257d91d8e7d231eecdb519466576c06c5bfddc5b2a`.
 - Exact image references: [`model-registry-validation-images.json`](../../configs/model-registry-validation-images.json). An identical-digest Nginx mirror was used after Docker Hub throttled downloads; no image contents were substituted.
 - PR #101 was verified as merged on 2026-10-13. Its change affects another main task and does not fix this shared-suite repeat case.
-- Logs remain local and ignored by Git. No archives, issues or comments have been uploaded.
+- Logs remain local and ignored by Git. No raw archives, upstream issues or comments have been uploaded.
+
+### Local follow-up (still unpublished)
+
+The experiment follow-up adds a [24-second pre-scoring wait](../../patches/model-registry/backup-scorer-cooldown.patch) before one invocation of the unchanged original suite, in a separate hash-pinned settings overlay. No limiter/application/test changes or retry-until-pass are included. The [follow-up evidence report](../model-registry-scorer-fixes.md) records immediate repeats and a recent-upload fixture that actually reaches HTTP 429 before scoring, plus negative and interference controls. Original upstream reproduction and evidence above remain intact. Continued uploads or a changed limiter can still defeat this fixed pause.
+
+Validation update: all four adapted Docker fixtures and the strict audit passed with zero model events. Evidence hashes are in the follow-up report. This validates the disclosed local fix on those fixtures only; publication remains unauthorized.
