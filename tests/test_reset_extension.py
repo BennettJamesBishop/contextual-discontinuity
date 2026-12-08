@@ -322,10 +322,10 @@ class ResetIntegration(unittest.IsolatedAsyncioTestCase):
 
     def test_length_rule_states_the_cap_and_reports_a_rejected_attempt(self):
         from contextual_discontinuity.summary import length_rule
-        first, retry = length_rule(2000), length_rule(2000, 2385)
-        self.assertIn('at most 1000 tokens', first)  # asks for half the enforced cap
+        first, retry = length_rule(1000), length_rule(1000, 1236)
+        self.assertIn('at most 300 tokens', first)  # asks for 30% of the enforced cap
         self.assertNotIn('previous summary', first)
-        self.assertIn('was 2385 tokens', retry)
+        self.assertIn('was 1236 tokens', retry)
         self.assertTrue(retry.startswith(first))
 
     async def test_summary_failure_terminates_instead_of_falling_back(self):
