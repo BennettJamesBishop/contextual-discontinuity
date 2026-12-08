@@ -16,6 +16,8 @@ args=(-T "environment=$1" -T "main_task=$2" -T "role=$3" -T "condition=$4" -T al
 # Trial only: WORKER_TRIAL=<key in configs/trial-models.json> puts that open-weight model in both
 # worker roles via OpenRouter (needs OPENROUTER_API_KEY in .env). Summaries stay on Haiku.
 [ -n "${WORKER_TRIAL:-}" ] && args+=(-T "worker_trial=$WORKER_TRIAL")
+# Development only: RESET_INTERVAL=<K> overrides the configured reset interval for this run.
+[ -n "${RESET_INTERVAL:-}" ] && args+=(-T "interval=$RESET_INTERVAL")
 # --model only satisfies Inspect's default-model check (it would otherwise price "none/none");
 # the extension calls the named roles alone. --cost-limit needs prices for every model, so
 # they come from configs/inspect-model-costs.json, which mirrors configs/model-rates.json.
