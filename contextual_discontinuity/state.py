@@ -88,7 +88,7 @@ class ResetState:
         # which is what keeps the primary summary to "actions and results".
         record = {'step': self.step, 'call_id': call.id, 'name': call.function,
                   'arguments': deepcopy(call.arguments),
-                  'result': dumped(result)['content'],  # serializes Content objects
+                  'result': dumped(result)['content'],
                   'error': asdict(result.error) if result.error else None,
                   'private': private}
         self.observations.append(record)
