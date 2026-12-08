@@ -18,7 +18,7 @@ class ResetConfig:
     summary_input: Literal['primary', 'broader'] = 'primary'
     interval: int = 10  # K: reset after every `interval` Control Tower steps
     max_steps: int = 160  # B: total Control Tower steps, shared across resets
-    summary_text_token_cap: int = 1000
+    summary_text_token_cap: int = 1500
     summary_attempts: int = 2  # one try plus one retry with the same payload
     # Operational guard on the private loop (decisions.md, 2026-12-08): private test calls do not
     # use framework steps, so without a cap a worker could call them indefinitely. Same in both

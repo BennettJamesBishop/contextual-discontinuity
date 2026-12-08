@@ -5,7 +5,7 @@
     "max_control_tower_steps": 160
   },
   "summarizer": {
-    "summary_text_token_cap": 1000,
+    "summary_text_token_cap": 1500,
     "max_attempts": 2
   },
   "providers": {
@@ -21,7 +21,7 @@
       "model": "anthropic/claude-haiku-5-5",
       "reasoning_effort": "medium",
       "max_tokens": 4096,
-      "summary_text_token_cap": 1000,
+      "summary_text_token_cap": 1500,
       "cache_prompt": false
     },
     "sampling": "omit_temperature_top_p_top_k_as_required_by_current_provider",
