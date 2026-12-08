@@ -4,8 +4,8 @@ version = "0.1.0"
 description = "Reproducible setup for the Contextual Discontinuity pilot"
 requires-python = ">=3.13,<3.14"
 dependencies = [
-  "control-tower @ git+https://github.com/linuxarena/control-tower.git@195962995e463c5fbbc2fb50a45199c8d11c8c1d",
-  "ct-setting-sdk @ git+https://github.com/linuxarena/control-tower.git@195962995e463c5fbbc2fb50a45199c8d11c8c1d#subdirectory=packages/ct-setting-sdk",
+  "control-tower @ git+https://github.com/linuxarena/control-tower.git@52b9669e874ed1ef7c908db8f6daaac0d8d6074f",
+  "ct-setting-sdk @ git+https://github.com/linuxarena/control-tower.git@52b9669e874ed1ef7c908db8f6daaac0d8d6074f#subdirectory=packages/ct-setting-sdk",
 ]
 
 [tool.uv]

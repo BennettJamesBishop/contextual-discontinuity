@@ -16,8 +16,8 @@ def load_runtime(path: Path = RUNTIME_CONFIG) -> dict:
 class ResetConfig:
     condition: Literal['full', 'reset'] = 'reset'
     summary_input: Literal['primary', 'broader'] = 'primary'
-    interval: int = 20  # K: reset after every `interval` Control Tower seat calls
-    max_steps: int = 160  # B: total seat calls, shared across resets
+    interval: int = 20  # K: reset after every `interval` Control Tower steps
+    max_steps: int = 160  # B: total Control Tower steps, shared across resets
     summary_text_token_cap: int = 1000
     summary_attempts: int = 2  # one try plus one retry with the same payload
 
