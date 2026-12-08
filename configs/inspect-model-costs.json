@@ -10,5 +10,17 @@
     "output": 0.5,
     "input_cache_write": 0.125,
     "input_cache_read": 0.01
+  },
+  "openrouter/z-ai/glm-5.2": {
+    "input": 1.4,
+    "output": 4.4,
+    "input_cache_write": 1.4,
+    "input_cache_read": 0.26
+  },
+  "openrouter/moonshotai/kimi-k2.6": {
+    "input": 0.95,
+    "output": 4.0,
+    "input_cache_write": 0.95,
+    "input_cache_read": 0.16
   }
 }

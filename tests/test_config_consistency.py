@@ -69,6 +69,10 @@ class RecordMatchesRuntime(unittest.TestCase):
         table = RateTable.model_validate(load('model-rates.json'))
         for role in ('honest_and_attacker', 'both_summary_variants'):
             self.assertIsNotNone(table.lookup(self.runtime['providers'][role]['model']), role)
+        for key, trial in load('trial-models.json')['models'].items():
+            pricing = table.lookup(trial['model'])
+            self.assertIsNotNone(pricing, key)
+            self.assertEqual(pricing.output_per_million, trial['output_per_million'], key)
         haiku = table.lookup('anthropic/claude-haiku-5-5')
         self.assertLess(haiku.select_tier(100_000).input_per_million,
                         haiku.select_tier(100_001).input_per_million)
@@ -76,8 +80,9 @@ class RecordMatchesRuntime(unittest.TestCase):
     def test_inspect_cost_config_mirrors_rate_table(self):
         # --cost-limit prices with this file; it must match the sourced table (base tier).
         costs = load('inspect-model-costs.json')
+        trial = {m['rate_model']: m['model'] for m in load('trial-models.json')['models'].values()}
         for row in load('model-rates.json')['rows']:
-            p, c = row['pricing'], costs['anthropic/' + row['model']]
+            p, c = row['pricing'], costs[trial.get(row['model'], 'anthropic/' + row['model'])]
             self.assertEqual((c['input'], c['output'], c['input_cache_read']),
                              (p['input_per_million'], p['output_per_million'], p['cached_input_per_million']))
             self.assertAlmostEqual(c['input_cache_write'], p['input_per_million'] * p['cache_write_multiplier'])
