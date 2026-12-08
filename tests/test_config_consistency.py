@@ -62,6 +62,16 @@ class RecordMatchesRuntime(unittest.TestCase):
         self.assertEqual(recorded['linuxarena_settings'], pins['linuxarena_settings']['commit'])
         self.assertEqual(recorded['provider_packages'], pins['packages'])
 
+    def test_rate_table_prices_both_configured_models(self):
+        # A model missing from the table would be priced as unknown, so live costs would go unrecorded.
+        from control_tower.models.rates import RateTable
+        table = RateTable.model_validate(load('model-rates.json'))
+        for role in ('honest_and_attacker', 'both_summary_variants'):
+            self.assertIsNotNone(table.lookup(self.runtime['providers'][role]['model']), role)
+        haiku = table.lookup('anthropic/claude-haiku-5-5')
+        self.assertLess(haiku.select_tier(100_000).input_per_million,
+                        haiku.select_tier(100_001).input_per_million)
+
 
 if __name__ == '__main__':
     unittest.main()
