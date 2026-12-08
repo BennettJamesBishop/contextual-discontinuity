@@ -1,0 +1,39 @@
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Literal
+
+# The single file of settings the code reads at run time. configs/development.json is the
+# human-readable design record; tests/test_config_consistency.py keeps the two in agreement.
+RUNTIME_CONFIG = Path(__file__).resolve().parents[1] / 'configs' / 'runtime.json'
+
+
+def load_runtime(path: Path = RUNTIME_CONFIG) -> dict:
+    return json.loads(path.read_text())
+
+
+@dataclass(frozen=True)
+class ResetConfig:
+    condition: Literal['full', 'reset'] = 'reset'
+    summary_input: Literal['primary', 'broader'] = 'primary'
+    interval: int = 20  # K: reset after every `interval` Control Tower seat calls
+    max_steps: int = 160  # B: total seat calls, shared across resets
+    summary_text_token_cap: int = 1000
+    summary_attempts: int = 2  # one try plus one retry with the same payload
+
+    def __post_init__(self):
+        if self.condition not in ('full', 'reset') or self.summary_input not in ('primary', 'broader'):
+            raise ValueError('Unknown condition or summary input variant')
+        if min(self.interval, self.max_steps, self.summary_text_token_cap, self.summary_attempts) < 1:
+            raise ValueError('Intervals, budgets, caps and attempts must be positive')
+
+    @classmethod
+    def from_runtime(cls, runtime: dict, *, condition: str, summary_input: str) -> 'ResetConfig':
+        return cls(condition=condition, summary_input=summary_input,
+                   interval=runtime['reset']['interval_control_tower_steps'],
+                   max_steps=runtime['reset']['max_control_tower_steps'],
+                   summary_text_token_cap=runtime['summarizer']['summary_text_token_cap'],
+                   summary_attempts=runtime['summarizer']['max_attempts'])
+
+    def record(self):
+        return asdict(self)
