@@ -30,7 +30,9 @@ def free_environment() -> dict[str, str]:
         CONTROL_TOWER_SETTINGS_DIR=str(ROOT / ".settings"),
         CONTROL_TOWER_PRICING="off",  # Only valid here because every model is a mock.
         PYTHON_DOTENV_DISABLED="1",
-        SKIP_DOCKER_BUILD="1",
+        # Run the published images at the pinned environment commits instead of building them
+        # locally (Control Tower v6.6.1 replaced SKIP_DOCKER_BUILD with this variable).
+        CONTROL_TOWER_IMAGES="pull",
         DOCKER_CONFIG=str(docker_config),
         DOCKER_HOST=f"unix://{docker_socket}",
     )
