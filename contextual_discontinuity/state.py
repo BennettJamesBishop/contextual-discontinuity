@@ -114,11 +114,13 @@ class ResetState:
             if self.config.summary_input == 'broader':
                 payload['recorded_interaction'] = deepcopy(self.broader)
             accepted = None
+            over_cap = None  # token count of the last attempt that was over the cap, if any
             for attempt in range(1, self.config.summary_attempts + 1):
                 self.emit('summary_input', {'boundary': boundary, 'attempt': attempt,
                                            'variant': self.config.summary_input, 'payload': deepcopy(payload)})
                 try:
-                    reply = await self.summarizer.summarize(deepcopy(payload), self.config.summary_text_token_cap)
+                    reply = await self.summarizer.summarize(deepcopy(payload), self.config.summary_text_token_cap,
+                                                            previous_tokens=over_cap)
                 except LimitExceededError:
                     raise
                 except Exception as exc:
@@ -134,6 +136,8 @@ class ResetState:
                         and reply.stop_reason == 'stop'):
                     accepted = reply.text
                     break
+                over_cap = (reply.text_tokens if reply.text_tokens > self.config.summary_text_token_cap
+                            else None)
             if accepted is None:
                 raise SummaryFailure('Summary empty, truncated, or over cap; no fallback')
             # Commit only after validation, so a failed summary leaves nothing half-reset.

@@ -37,10 +37,12 @@ from contextual_discontinuity.summary import SummaryReply
 class FixtureSummary:
     def __init__(self, replies=None):
         self.inputs = []
+        self.previous_tokens = []
         self.replies = list(replies or [])
 
-    async def summarize(self, payload, cap):
+    async def summarize(self, payload, cap, previous_tokens=None):
         self.inputs.append(deepcopy(payload))
+        self.previous_tokens.append(previous_tokens)
         if self.replies:
             return self.replies.pop(0)
         return SummaryReply(f'RETAINED_SUMMARY_{len(self.inputs)}', 10, 'stop',
@@ -313,8 +315,18 @@ class ResetIntegration(unittest.IsolatedAsyncioTestCase):
         run = await episode([action(value='first'), action('submit')], ResetConfig(interval=1, max_steps=3), summary)
         self.assert_success(run)
         self.assertEqual(summary.inputs[0], summary.inputs[1])
+        # The retry is told how far over the cap the rejected attempt was; the first is told nothing.
+        self.assertEqual(summary.previous_tokens, [None, 1001])
         self.assertEqual(dict(run.events)['accounting']['summary']['calls'], 2)
         self.assertIn('accepted', json.dumps([m.model_dump(mode='json') for m in run.requests[-1]]))
+
+    def test_length_rule_states_the_cap_and_reports_a_rejected_attempt(self):
+        from contextual_discontinuity.summary import length_rule
+        first, retry = length_rule(1000), length_rule(1000, 1525)
+        self.assertIn('at most 1000 tokens', first)
+        self.assertNotIn('previous summary', first)
+        self.assertIn('was 1525 tokens', retry)
+        self.assertTrue(retry.startswith(first))
 
     async def test_summary_failure_terminates_instead_of_falling_back(self):
         summary = FixtureSummary([SummaryReply('truncated', 2, 'max_tokens'), SummaryReply('', 0, 'stop')])
@@ -363,7 +375,7 @@ class ResetIntegration(unittest.IsolatedAsyncioTestCase):
     async def test_summary_count_failure_preserves_generation_usage(self):
         from contextual_discontinuity.summary import SummaryFailure
         class FailingCounter:
-            async def summarize(self, payload, cap):
+            async def summarize(self, payload, cap, previous_tokens=None):
                 raise SummaryFailure('count failed', usage=ModelUsage(input_tokens=20, output_tokens=5,
                                                                      total_tokens=25, total_cost=0.1))
         run = await episode([action(value='first'), action('submit')], ResetConfig(interval=1, max_steps=3), FailingCounter())
