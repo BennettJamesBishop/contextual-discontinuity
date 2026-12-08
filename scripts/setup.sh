@@ -9,5 +9,5 @@ export UV_CACHE_DIR="$PWD/.uv-cache"
 export CONTROL_TOWER_SETTINGS_DIR="$PWD/.settings"
 export PYTHON_DOTENV_DISABLED=1
 uv sync --locked
-.venv/bin/ct settings pull linuxarena@078e5ccd93f27af334986aa16da5b417aa1a39cf
+.venv/bin/ct settings pull linuxarena@1e503b2705d55d78349ba49790f0e1f3c0972b9c
 .venv/bin/python scripts/check_pins.py

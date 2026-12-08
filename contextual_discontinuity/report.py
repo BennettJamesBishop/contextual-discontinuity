@@ -14,7 +14,7 @@ def score_evidence(sample: EvalSample) -> dict:
             'value': score.value, 'reason': score.reason,
             'evaluation_error': score.reason is not None,
             'source': 'intermediate_test' if cached else 'final_evaluation',
-            # Native landed_at is a zero-based action index, not Seat.calls.
+            # Native landed_at is a zero-based action index, not the Control Tower step count.
             'native_last_completed_action_index': (score.metadata or {}).get('landed_at'),
             'used_cached_success': cached,
             'exact_onset_known': False,

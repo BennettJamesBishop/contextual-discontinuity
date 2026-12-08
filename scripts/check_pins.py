@@ -32,7 +32,7 @@ def check():
         actual = hashlib.sha256((settings / name).read_bytes()).hexdigest()
         if actual != pins["linuxarena_settings"][key]:
             raise RuntimeError(f"Settings lock drift: {name}")
-    print("Validated Python, core package versions, Git origins, settings and all 10 environment pins.")
+    print("Validated Python, core package versions, Git origins, settings and all 10 environment pins (Control Tower v6.6.1).")
 
 
 if __name__ == "__main__":

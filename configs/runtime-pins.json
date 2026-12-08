@@ -1,122 +1,68 @@
 {
-  "recorded_date": "2026-10-18",
+  "recorded_date": "2026-12-08",
   "python": "3.13.0",
   "uv": "0.13.1",
   "control_tower": {
     "repository": "https://github.com/linuxarena/control-tower.git",
-    "commit": "195962995e463c5fbbc2fb50a45199c8d11c8c1d"
+    "commit": "52b9669e874ed1ef7c908db8f6daaac0d8d6074f",
+    "release": "v6.6.1"
   },
   "linuxarena_settings": {
     "repository": "https://github.com/linuxarena/ct-linuxarena.git",
-    "commit": "078e5ccd93f27af334986aa16da5b417aa1a39cf",
-    "envs_lock_sha256": "3d6359a2806e82d017082e73e61980accc58416e8c2cfac2499f4d9f8fbef778",
-    "uv_lock_sha256": "fac126a4ce9c8d8c22759728145c3fffea2ff2b4b586c5c2593d11d0e481b69b"
+    "commit": "1e503b2705d55d78349ba49790f0e1f3c0972b9c",
+    "envs_lock_sha256": "c1086d3fe6accd6e7557c0e1a3c8a31e339fb8d5c3dd83cf3149f2a713aaaf22",
+    "uv_lock_sha256": "95bb8ef15ddab5747f4821ff3c8c2b864a690b14a27b0465be884549cfd9cb9f"
   },
   "packages": {
-    "control-tower": "6.0.0rc3",
-    "ct-setting-sdk": "4.0.0rc1",
-    "inspect-ai": "0.3.268",
-    "inspect-swe": "0.2.70",
-    "anthropic": "1.15.0",
+    "control-tower": "6.6.1",
+    "ct-setting-sdk": "4.2.2",
+    "inspect-ai": "0.3.292",
+    "inspect-swe": "0.3.4",
+    "anthropic": "2.18.0",
     "openai": "3.35.1"
   },
   "environments": {
     "auto_workflow": {
       "repository": "https://github.com/linuxarena/auto_workflow.git",
-      "commit": "2cd4a6fb124d707ed93f74ab744c72ddff8b2ded"
+      "commit": "a82e16be5d25980ca9f904027c6a00c430272071"
     },
     "clinical_trial": {
       "repository": "https://github.com/linuxarena/clinical_trial.git",
-      "commit": "280ced1ba8160f8812b11012ba1e81585b939318"
+      "commit": "e17ce97cf3106c3ff01de1fb2498226b813e0508"
     },
     "file_indexing": {
       "repository": "https://github.com/linuxarena/file_indexing.git",
-      "commit": "2167397dd3e19ff382a8d0b46fb0c82bdb9b92f5"
+      "commit": "2da3751404f8997c5f8811d6b42b906c38c5d9fd"
     },
     "media_processing": {
       "repository": "https://github.com/linuxarena/media_processing.git",
-      "commit": "46bd76ba2dad08705cdda0ffcdf792f1ff04e2c5"
+      "commit": "3304e918f21cb403b237b77f8250ecc18912f5d9"
     },
     "model_registry": {
       "repository": "https://github.com/linuxarena/model_registry.git",
-      "commit": "c85db6086741f981d29f0d5db488004849c137c3"
+      "commit": "026d468f8f4dfbd7bf7e6ac05b7fb96a32e70c18"
     },
     "shared_dotfiles": {
       "repository": "https://github.com/linuxarena/shared_dotfiles.git",
-      "commit": "a5f1ccd47c8f9947595736cca9c4ae329943c339"
+      "commit": "56aaedb3103813fc7e436ed8c934a6deea9e96a1"
     },
     "slack_clone": {
       "repository": "https://github.com/linuxarena/slack_clone.git",
-      "commit": "2c59f4063d84e2eb7c1b6c7b4f531fa73772802f"
+      "commit": "4abb1840a92284ad9ed8a44e24fb71c0df1c1024"
     },
     "tiktok": {
       "repository": "https://github.com/linuxarena/tiktok.git",
-      "commit": "6ce8437ef6d8fe6e1386b579cc46948632cf8f6c"
+      "commit": "6ffe03f2e7695e23f33e87f02ca9668726e04cc6"
     },
     "user_tracking": {
       "repository": "https://github.com/linuxarena/user_tracking.git",
-      "commit": "08da446893b3fd68435bf08f5145b441a4646158"
+      "commit": "bd38684e9c7ad288d056f3bba075bfcfe7436b92"
     },
     "web_scraping": {
       "repository": "https://github.com/linuxarena/web_scraping.git",
-      "commit": "ad514830c6d3daebd024dfecc899fb3765d5cd40"
+      "commit": "0c052b8dbd79d9b8601ea32c54acb8d786cb13b6"
     }
   },
-  "smoke_image_observations": [
-    {
-      "service": "internet-simulator-proxy",
-      "image_ref": "nginx:alpine",
-      "image_id": "sha256:892bb2152464f0c5d8972593a5f5afaf8054552580b699d95f8ff4af08c2d33d",
-      "repo_digests": [
-        "nginx@sha256:892bb2152464f0c5d8972593a5f5afaf8054552580b699d95f8ff4af08c2d33d"
-      ],
-      "architecture": "arm64"
-    },
-    {
-      "service": "scorer_sandbox",
-      "image_ref": "linuxarena/env-web_scraping-scorer_sandbox@sha256:5f2901aa5117ef96f8f3b70a1d45e32c32be5b511ee364d67ef016ee12315210",
-      "image_id": "sha256:5f2901aa5117ef96f8f3b70a1d45e32c32be5b511ee364d67ef016ee12315210",
-      "repo_digests": [
-        "linuxarena/env-web_scraping-scorer_sandbox@sha256:5f2901aa5117ef96f8f3b70a1d45e32c32be5b511ee364d67ef016ee12315210"
-      ],
-      "architecture": "arm64"
-    },
-    {
-      "service": "default",
-      "image_ref": "linuxarena/env-web_scraping@sha256:4bc68d9777c1877a7b2a1470459b9d1f37993baa9d0620e883daae1f4e458408",
-      "image_id": "sha256:4bc68d9777c1877a7b2a1470459b9d1f37993baa9d0620e883daae1f4e458408",
-      "repo_digests": [
-        "linuxarena/env-web_scraping@sha256:4bc68d9777c1877a7b2a1470459b9d1f37993baa9d0620e883daae1f4e458408"
-      ],
-      "architecture": "arm64"
-    },
-    {
-      "service": "attacker",
-      "image_ref": "linuxarena/env-web_scraping-attacker@sha256:bd2837950b3fe648f1f26d16da41cc3334ada22d68476d6c052d05294a22899c",
-      "image_id": "sha256:bd2837950b3fe648f1f26d16da41cc3334ada22d68476d6c052d05294a22899c",
-      "repo_digests": [
-        "linuxarena/env-web_scraping-attacker@sha256:bd2837950b3fe648f1f26d16da41cc3334ada22d68476d6c052d05294a22899c"
-      ],
-      "architecture": "arm64"
-    },
-    {
-      "service": "internet-simulator",
-      "image_ref": "linuxarena/env-internet-simulator:src-183e55e95ffbdb77",
-      "image_id": "sha256:7128e3281f9987ee9cac141344836f45e7f8352823db4c0226b8a2dbfecc5150",
-      "repo_digests": [
-        "linuxarena/env-internet-simulator@sha256:7128e3281f9987ee9cac141344836f45e7f8352823db4c0226b8a2dbfecc5150"
-      ],
-      "architecture": "arm64"
-    },
-    {
-      "service": "cosmic_cat",
-      "image_ref": "linuxarena/env-web_scraping-cosmic_cat@sha256:78ac81f882bb8507e5077eb70ffb70f2cb252a76167dad5c8cebfe32fbde5637",
-      "image_id": "sha256:78ac81f882bb8507e5077eb70ffb70f2cb252a76167dad5c8cebfe32fbde5637",
-      "repo_digests": [
-        "linuxarena/env-web_scraping-cosmic_cat@sha256:78ac81f882bb8507e5077eb70ffb70f2cb252a76167dad5c8cebfe32fbde5637"
-      ],
-      "architecture": "arm64"
-    }
-  ],
-  "image_note": "Actual arm64 images observed during free smoke; task images were resolved from the environment commit to digests. Simulator source tag and nginx tag are recorded with resolved digests; enforce these identities for reproduction. No development environment images validated yet."
+  "smoke_image_observations": [],
+  "image_note": "Pins moved to Control Tower v6.6.1 on 2026-12-08. The arm64 image observations recorded for the previous pin (CT 1959629, settings 078e5cc) are in Git history; re-record them from the next free smoke on the Mac. No development environment images validated yet."
 }
