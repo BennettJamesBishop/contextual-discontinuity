@@ -12,7 +12,7 @@ Haiku 5.5 is priced per request by that request's whole prompt length. Summary p
 
 ## Estimate for one honest, full-context episode
 
-Provider prompt caching is off by design (`configs/runtime.json`), so every worker request pays the full input price for its whole context. Worker cost is dominated by input, which grows with the conversation:
+These were the estimates with provider prompt caching off, the original setting. In that setup every worker request paid the full input price for its whole context, and worker cost was dominated by input, which grows with the conversation:
 
 - input per request ≈ fixed prompt (system + task, a few thousand tokens) + everything so far
 - total input over n steps ≈ n × fixed + growth × n² / 2
@@ -25,3 +25,7 @@ Provider prompt caching is off by design (`configs/runtime.json`), so every work
 | 160 | 3k | ~39M | ~$80 |
 
 These are planning numbers, not measurements; the first episode replaces them with actual usage. A full-context run that uses the whole 160-step budget with verbose tool output is the expensive case. Reset runs cost less per step, because each reset shrinks the context.
+
+## With prompt caching (on for workers since 2026-12-08)
+
+The repeated prefix is billed at $0.10 instead of $2 per million, and only each step's new tokens pay the 1.25x write charge. Output then dominates: about $0.02–0.04 per step, roughly $2–6 for a 160-step run, and about $0.6k–1.5k for all 264 planned runs.

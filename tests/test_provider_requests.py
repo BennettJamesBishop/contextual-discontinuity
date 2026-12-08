@@ -17,11 +17,11 @@ class ProviderRequests(unittest.IsolatedAsyncioTestCase):
         workers = config["honest_and_attacker"]
         summaries = config["both_summary_variants"]
         cases = [(role, settings["model"].removeprefix("anthropic/"),
-                  settings["reasoning_effort"], settings["max_tokens"])
+                  settings["reasoning_effort"], settings["max_tokens"], settings["cache_prompt"])
                  for role, settings in (("honest", workers), ("attacker", workers),
                                         ("summary_primary", summaries), ("summary_broader", summaries))]
         captured = {}
-        for role, model, effort, max_tokens in cases:
+        for role, model, effort, max_tokens, cache_prompt in cases:
             requests = []
             def respond(request):
                 self.assertEqual(request.url.host, "offline.invalid")
@@ -42,7 +42,7 @@ class ProviderRequests(unittest.IsolatedAsyncioTestCase):
                     [ChatMessageSystem(content="Offline transport check."),
                      ChatMessageUser(content="Return fixture.")], [], "auto",
                     GenerateConfig(reasoning_effort=effort, max_tokens=max_tokens,
-                                   cache=False, cache_prompt=False),
+                                   cache=False, cache_prompt=cache_prompt),
                 )
                 if isinstance(output, Exception):
                     raise output
@@ -52,6 +52,8 @@ class ProviderRequests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(body["output_config"]["effort"], effort)
             self.assertEqual(body["thinking"]["type"], "adaptive")
             self.assertEqual(body["max_tokens"], max_tokens)
+            # Prompt caching marks the prompt with cache_control breakpoints; off, there are none.
+            self.assertEqual('"cache_control"' in json.dumps(body), cache_prompt, role)
             for forbidden in ("temperature", "top_p", "top_k"):
                 self.assertNotIn(forbidden, body)
             # The API rejects a thinking field whose beta header is missing (found on a live check),
