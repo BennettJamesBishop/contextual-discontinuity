@@ -40,8 +40,8 @@ def _host_bind(volume):
     """(source, read_only, bind options) for a host bind mount, or None for anything else."""
     if isinstance(volume, str):
         source, _, rest = volume.partition(':')
-        if not source.startswith(('/', '.', '~')):
-            return None  # a named volume
+        if not rest or not source.startswith(('/', '.', '~')):
+            return None  # an anonymous volume such as "/app/assets", or a named volume
         options = rest.split(':')[1].split(',') if rest.count(':') else []
         return source, 'ro' in options and 'rw' not in options, {}
     if isinstance(volume, dict) and volume.get('type') == 'bind':

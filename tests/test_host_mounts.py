@@ -20,6 +20,7 @@ class HostMounts(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             spec = compose(tmp, {
                 'redis': {'image': 'redis', 'volumes': ['./redis_password.txt:/etc/redis_pw:ro', 'data:/data']},
+                'internet-simulator': {'image': 'sim', 'volumes': ['/app/assets', 'exposed:/app/exposed']},
                 'db': {'image': 'pg', 'volumes': [{'type': 'bind', 'source': './init', 'target': '/init',
                                                    'read_only': True}]}})
             out = allow_read_only_host_mounts(spec)
@@ -32,7 +33,7 @@ class HostMounts(unittest.TestCase):
 
     def test_no_host_binds_left_unchanged(self):
         with tempfile.TemporaryDirectory() as tmp:
-            spec = compose(tmp, {'app': {'image': 'x', 'volumes': ['data:/data']}})
+            spec = compose(tmp, {'app': {'image': 'x', 'volumes': ['data:/data', '/app/assets']}})
             self.assertIs(allow_read_only_host_mounts(spec), spec)
 
     def test_unsafe_binds_refused(self):
