@@ -408,7 +408,7 @@ class SummaryRequests(unittest.IsolatedAsyncioTestCase):
 
     def test_task_builder_matches_roles_and_preserves_native_scoring(self):
         from contextual_discontinuity.tasks import experiment
-        stub = SimpleNamespace(metadata={})
+        stub = SimpleNamespace(metadata={}, dataset=[], sandbox=None)
         with patch('contextual_discontinuity.tasks.eval_task', return_value=stub) as native, \
                 patch('contextual_discontinuity.tasks.published_image_tags',
                       return_value={'fixture/env': 'pinned'}) as tags:
