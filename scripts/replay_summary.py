@@ -19,6 +19,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys; sys.path.insert(0, str(ROOT))
 
 
 def main():
@@ -28,6 +29,7 @@ def main():
     parser.add_argument('--max-step', type=int)
     parser.add_argument('--tries', type=int, default=3)
     parser.add_argument('--label', required=True)
+    parser.add_argument('--ask', type=int, help='variant: ask for this many tokens instead of the current rule')
     args = parser.parse_args()
     for line in (ROOT / '.env').read_text().splitlines():
         if line.startswith('ANTHROPIC_API_KEY='):
@@ -35,7 +37,17 @@ def main():
     from inspect_ai.event import InfoEvent
     from inspect_ai.log import read_eval_log
     from inspect_ai.model import GenerateConfig, get_model
-    from contextual_discontinuity.summary import ModelSummarizer, length_rule
+    from contextual_discontinuity import summary as summary_module
+    from contextual_discontinuity.summary import ModelSummarizer
+    if args.ask:
+        original = summary_module.length_rule
+        def variant(cap, previous_tokens=None):
+            text = original(cap, previous_tokens)
+            current = cap * 3 // 10
+            return text.replace(f'at most {current} tokens (about {current * 3 // 4} words)',
+                                f'at most {args.ask} tokens (about {args.ask * 3 // 4} words)')
+        summary_module.length_rule = variant
+    length_rule = summary_module.length_rule
     runtime = json.loads((ROOT / 'configs/runtime.json').read_text())
     cap, attempts = runtime['summarizer']['summary_text_token_cap'], runtime['summarizer']['max_attempts']
     settings = runtime['providers']['both_summary_variants']
@@ -68,7 +80,7 @@ def main():
     record = {'when': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),
               'commit': commit + ('-dirty' if dirty else ''), 'source_run': Path(args.log).stem.rsplit('_', 1)[-1],
               'boundary': args.boundary or 'first', 'max_step': args.max_step, 'cap': cap,
-              'length_rule': length_rule(cap), 'payload_sha256': hashlib.sha256(
+              'length_rule': length_rule(cap), 'ask_variant': args.ask, 'payload_sha256': hashlib.sha256(
                   json.dumps(payload, sort_keys=True).encode()).hexdigest()[:12],
               'tries': tries, 'accepted': sum(any(a['accepted'] for a in t) for t in tries)}
     out = ROOT / 'evidence/replays' / f'{args.label}.json'
