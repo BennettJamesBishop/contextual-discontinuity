@@ -156,6 +156,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pair', type=int, help='index into configs/development-tasks.json; default all')
     parser.add_argument('--worker', action='store_true')
+    parser.add_argument('--offline', action='store_true',
+                        help='use only images already in the local Docker store (no registry lookups)')
     args = parser.parse_args()
     if args.worker:
         worker(args.pair)
@@ -165,6 +167,9 @@ def main():
     check()
     env = free_environment()  # strips provider keys; CONTROL_TOWER_IMAGES=pull
     env['INSPECT_DISPLAY'] = 'none'
+    if args.offline:
+        # Even with images present, `pull` asks the registry for each digest; offline does not.
+        env['CONTROL_TOWER_IMAGES'] = 'offline'
     failed = []
     for index in ([args.pair] if args.pair is not None else range(len(pairs()))):
         run = subprocess.run([str(ROOT / '.venv/bin/python'), __file__, '--pair', str(index), '--worker'],
