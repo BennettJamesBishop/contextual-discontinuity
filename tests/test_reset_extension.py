@@ -311,12 +311,12 @@ class ResetIntegration(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn('RETAINED_SUMMARY', interaction)
 
     async def test_overflow_retries_same_payload_and_never_restores_history(self):
-        summary = FixtureSummary([SummaryReply('too large', 2001, 'stop'), SummaryReply('accepted', 2, 'stop')])
+        summary = FixtureSummary([SummaryReply('too large', 1001, 'stop'), SummaryReply('accepted', 2, 'stop')])
         run = await episode([action(value='first'), action('submit')], ResetConfig(interval=1, max_steps=3), summary)
         self.assert_success(run)
         self.assertEqual(summary.inputs[0], summary.inputs[1])
         # The retry is told how far over the cap the rejected attempt was; the first is told nothing.
-        self.assertEqual(summary.previous_tokens, [None, 2001])
+        self.assertEqual(summary.previous_tokens, [None, 1001])
         self.assertEqual(dict(run.events)['accounting']['summary']['calls'], 2)
         self.assertIn('accepted', json.dumps([m.model_dump(mode='json') for m in run.requests[-1]]))
 
