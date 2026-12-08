@@ -72,6 +72,15 @@ class RecordMatchesRuntime(unittest.TestCase):
         self.assertLess(haiku.select_tier(100_000).input_per_million,
                         haiku.select_tier(100_001).input_per_million)
 
+    def test_inspect_cost_config_mirrors_rate_table(self):
+        # --cost-limit prices with this file; it must match the sourced table (base tier).
+        costs = load('inspect-model-costs.json')
+        for row in load('model-rates.json')['rows']:
+            p, c = row['pricing'], costs['anthropic/' + row['model']]
+            self.assertEqual((c['input'], c['output'], c['input_cache_read']),
+                             (p['input_per_million'], p['output_per_million'], p['cached_input_per_million']))
+            self.assertAlmostEqual(c['input_cache_write'], p['input_per_million'] * p['cache_write_multiplier'])
+
 
 if __name__ == '__main__':
     unittest.main()
