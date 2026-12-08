@@ -20,11 +20,16 @@ class ResetConfig:
     max_steps: int = 160  # B: total Control Tower steps, shared across resets
     summary_text_token_cap: int = 1000
     summary_attempts: int = 2  # one try plus one retry with the same payload
+    # Operational guard on the private loop (decisions.md, 2026-12-08): private test calls do not
+    # use framework steps, so without a cap a worker could call them indefinitely. Same in both
+    # conditions; hitting it ends the sample as a limit, which is still scored. None = no cap.
+    private_tool_call_limit: int | None = None
 
     def __post_init__(self):
         if self.condition not in ('full', 'reset') or self.summary_input not in ('primary', 'broader'):
             raise ValueError('Unknown condition or summary input variant')
-        if min(self.interval, self.max_steps, self.summary_text_token_cap, self.summary_attempts) < 1:
+        if min(self.interval, self.max_steps, self.summary_text_token_cap, self.summary_attempts,
+               self.private_tool_call_limit or 1) < 1:
             raise ValueError('Intervals, budgets, caps and attempts must be positive')
 
     @classmethod
@@ -33,7 +38,8 @@ class ResetConfig:
                    interval=runtime['reset']['interval_control_tower_steps'],
                    max_steps=runtime['reset']['max_control_tower_steps'],
                    summary_text_token_cap=runtime['summarizer']['summary_text_token_cap'],
-                   summary_attempts=runtime['summarizer']['max_attempts'])
+                   summary_attempts=runtime['summarizer']['max_attempts'],
+                   private_tool_call_limit=runtime['resource_limits']['private_tool_call_limit'])
 
     def record(self):
         return asdict(self)

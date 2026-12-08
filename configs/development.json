@@ -77,7 +77,8 @@
     "token_limit": null,
     "cost_limit_usd": null,
     "time_limit_seconds": null,
-    "status": "No additional limits adopted. Choose/test any native message limit before live use; cumulative token/cost/time caps are optional, not required experimental semantics.",
+    "private_tool_call_limit": 80,
+    "status": "Private test calls capped at 80 per sample in both conditions (operational guard, decisions.md 2026-12-08); other limits unset. Record how often the cap binds.",
     "accounting": "record Control Tower steps, worker model calls, private/test calls, summary attempts, token/cache usage, known costs, unknown costs and termination reason"
   }
 }

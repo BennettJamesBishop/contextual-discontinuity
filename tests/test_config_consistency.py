@@ -26,7 +26,8 @@ class RecordMatchesRuntime(unittest.TestCase):
             self.assertEqual(self.record[section][key], self.runtime[section][key], f'{section}.{key}')
 
     def test_resource_limits_agree(self):
-        for key in ('message_limit', 'token_limit', 'cost_limit_usd', 'time_limit_seconds'):
+        for key in ('message_limit', 'token_limit', 'cost_limit_usd', 'time_limit_seconds',
+                    'private_tool_call_limit'):
             self.assertEqual(self.record['resource_limits'][key], self.runtime['resource_limits'][key], key)
 
     def test_models_agree(self):
