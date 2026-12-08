@@ -100,7 +100,7 @@ def replay_table() -> str:
     for path in sorted((ROOT / 'evidence/replays').glob('*.json')):
         data = json.loads(path.read_text())
         records = data['experiments'] if isinstance(data, dict) else [
-            {**r, 'label': path.stem, 'asked_for': r['length_rule'].split('.')[0], 'merge_rule': '–',
+            {**r, 'label': path.stem, 'asked_for': r['length_rule'].strip().split('.')[0].removeprefix('Length: '), 'merge_rule': '–',
              'n': len(r['tries'])} for r in data]
         for r in records:
             tokens = '; '.join('→'.join(str(a['counted_tokens']) + ('✓' if a['accepted'] else '') for a in t)
