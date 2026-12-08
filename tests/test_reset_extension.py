@@ -275,6 +275,15 @@ class ResetIntegration(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(accounting['termination'], 'private_tool_call_limit')
             self.assertEqual(accounting['private_tool_calls'], 2)
 
+    async def test_provider_refusal_is_labelled_not_no_progress(self):
+        refusal = ModelOutput.from_content('fixture', 'Cyber safeguards flagged this message',
+                                           stop_reason='content_filter')
+        run = await episode([refusal, refusal, refusal, refusal], ResetConfig(interval=2, max_steps=6))
+        accounting = dict(run.events)['accounting']
+        self.assertEqual(accounting['termination'], 'provider_refusal')
+        self.assertGreaterEqual(accounting['worker_refusals'], 1)
+        self.assertIn('worker_refusal', [k for k, _ in run.events])
+
     async def test_parallel_tool_results_complete_before_summary(self):
         output = action(value='unused')
         output.message.tool_calls = [ToolCall(id='one', function='work', arguments={'value': 'one'}),
