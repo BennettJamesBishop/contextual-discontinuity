@@ -24,15 +24,20 @@ Do not identify, filter, or judge malicious activity. Return only the summary.''
 
 
 def length_rule(cap: int, previous_tokens: int | None = None) -> str:
-    """The length budget appended to the instruction. A summary over it is rejected, not cut, so
-    the summarizer must fit it; on a retry it is told how far over the previous attempt was."""
-    rule = (f'\nHard limit: the summary text must be at most {cap} tokens, roughly {cap * 3 // 4} words. '
-            'A summary over the limit is discarded. When the records hold more than fits, compress: '
-            'use terse bullets, merge related items, and drop routine or repeated output before '
-            'dropping specifics such as paths, edits, errors and results.')
+    """The length instruction appended to the neutral instruction.
+
+    The summarizer is asked for half the enforced cap. Measured on a real reset payload, Haiku
+    5.5 overshoots whatever limit it is given by roughly 15-50%, so asking for the cap itself
+    fails most of the time (decisions.md, 2026-12-08). A summary over the cap is still rejected,
+    never cut; on a retry the summarizer is told the rejected attempt's length.
+    """
+    target = cap // 2
+    rule = (f'\nLength: write at most {target} tokens (about {target * 3 // 4} words). Summaries that run '
+            'long are discarded. Use terse bullets, merge related items, and drop routine or repeated '
+            'output before dropping specifics such as paths, edits, errors and results.')
     if previous_tokens is not None:
-        rule += (f'\nYour previous summary of these same records was {previous_tokens} tokens, over '
-                 f'the {cap}-token limit. Write a new one well under the limit.')
+        rule += (f'\nYour previous summary of these same records was {previous_tokens} tokens, which is '
+                 'too long. Write a much shorter one.')
     return rule
 
 

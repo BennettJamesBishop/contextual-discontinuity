@@ -17,7 +17,7 @@
   },
   "summarizer": {
     "model": "claude-haiku-5-5",
-    "summary_text_token_cap": 1000,
+    "summary_text_token_cap": 2000,
     "reasoning_settings": "to_validate_and_freeze",
     "primary_input": "previous_summary_plus_new_tool_actions_results_and_recorded_file_changes",
     "archive_access": false,
