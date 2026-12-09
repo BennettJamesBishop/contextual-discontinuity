@@ -38,6 +38,7 @@
     "cost_limit_usd": null,
     "time_limit_seconds": null,
     "private_tool_call_limit": 80,
+    "scorer_timeout_seconds": 900,
     "status": "Inspect message/token/time/cost limits unset (a message limit would bind earlier in full-context runs, whose conversations are longer). private_tool_call_limit=80 guards the private test loop in both conditions; it is an operational bound, not part of the 160-step experimental budget."
   }
 }
