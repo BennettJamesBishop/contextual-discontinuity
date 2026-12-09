@@ -204,7 +204,7 @@ def with_timeout(scorer, seconds: int):
     import asyncio
     from inspect_ai.scorer import Score
 
-    from inspect_ai._util.registry import registry_info, set_registry_info
+    from inspect_ai._util.registry import registry_info
     try:
         info = registry_info(scorer)
     except Exception:
@@ -222,6 +222,7 @@ def with_timeout(scorer, seconds: int):
                          explanation=f'Scorer timed out after {seconds} s; outcome undetermined.',
                          metadata={'scorer_timeout': True})
 
-    if info is not None:
-        set_registry_info(score, info)
+    # Copy every registry attribute (info, params, ...) so Inspect treats the wrapper exactly like
+    # the scorer it wraps: same name in the log, same metrics, same recorded arguments.
+    score.__dict__.update(getattr(scorer, '__dict__', {}))
     return score
