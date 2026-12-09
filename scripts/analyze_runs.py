@@ -28,9 +28,9 @@ WRITE_BASH = re.compile(
 
 def is_write(name: str, args: dict) -> bool:
     if name == 'text_editor':
-        return args.get('command') in WRITE_EDITOR
+        return str(args.get('command')) in WRITE_EDITOR
     if name == 'bash':
-        cmd = args.get('cmd') or args.get('command') or ''
+        cmd = str(args.get('cmd') or args.get('command') or '')
         cmd = re.sub(r'2>\s*/dev/null|2>&1|>\s*/dev/null', '', cmd)
         return bool(WRITE_BASH.search(cmd))
     return False
