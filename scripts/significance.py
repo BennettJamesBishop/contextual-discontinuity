@@ -33,6 +33,8 @@ def mcnemar_exact(only_first: int, only_second: int) -> float:
 
 
 def main() -> None:
+    if len(sys.argv) < 2:
+        sys.exit('usage: scripts/significance.py evidence/runs/*.eval')
     runs = select([r for r in (load(Path(x)) for x in sys.argv[1:]) if r])
     def cell(role, cond, k, b):
         return {(r['env'], r['main_task']): r for r in runs if r['role'] == role and r['condition'] == cond
