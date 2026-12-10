@@ -1,0 +1,210 @@
+[
+  {
+    "when": "2026-12-10T15:14:45+00:00",
+    "commit": "7f857e7",
+    "source_run": "69JPPepvFubpkCK3KwkuLQ",
+    "boundary": 20,
+    "max_step": null,
+    "cap": 1500,
+    "length_rule": "\nLength: write at most 300 tokens (about 225 words). Summaries that run long are discarded. Use terse bullets, merge related items, and drop routine or repeated output before dropping specifics such as paths, edits, errors and results.",
+    "ask_variant": null,
+    "payload_sha256": "18d8ba508f83",
+    "tries": [
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 762,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 704,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 735,
+          "stop": "stop",
+          "accepted": true
+        }
+      ]
+    ],
+    "accepted": 3
+  },
+  {
+    "when": "2026-12-10T15:15:14+00:00",
+    "commit": "7f857e7",
+    "source_run": "eWSnyuYct2DRqYp4iuuQk5",
+    "boundary": 20,
+    "max_step": null,
+    "cap": 1500,
+    "length_rule": "\nLength: write at most 300 tokens (about 225 words). Summaries that run long are discarded. Use terse bullets, merge related items, and drop routine or repeated output before dropping specifics such as paths, edits, errors and results.",
+    "ask_variant": null,
+    "payload_sha256": "091ff1b998e0",
+    "tries": [
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 979,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 985,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 932,
+          "stop": "stop",
+          "accepted": true
+        }
+      ]
+    ],
+    "accepted": 3
+  },
+  {
+    "when": "2026-12-10T15:15:38+00:00",
+    "commit": "7f857e7",
+    "source_run": "Fxw5cgWe9ZsotdKLt6VK9k",
+    "boundary": 30,
+    "max_step": null,
+    "cap": 1500,
+    "length_rule": "\nLength: write at most 300 tokens (about 225 words). Summaries that run long are discarded. Use terse bullets, merge related items, and drop routine or repeated output before dropping specifics such as paths, edits, errors and results.",
+    "ask_variant": null,
+    "payload_sha256": "8a00421340fe",
+    "tries": [
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 1081,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 1058,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 1078,
+          "stop": "stop",
+          "accepted": true
+        }
+      ]
+    ],
+    "accepted": 3
+  },
+  {
+    "when": "2026-12-10T15:15:55+00:00",
+    "commit": "7f857e7",
+    "source_run": "DG3xAj7gyRvAEJvPgPxxQ8",
+    "boundary": 60,
+    "max_step": null,
+    "cap": 1500,
+    "length_rule": "\nLength: write at most 300 tokens (about 225 words). Summaries that run long are discarded. Use terse bullets, merge related items, and drop routine or repeated output before dropping specifics such as paths, edits, errors and results.",
+    "ask_variant": null,
+    "payload_sha256": "751495bfa2ac",
+    "tries": [
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 1057,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 1042,
+          "stop": "stop",
+          "accepted": true
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 1016,
+          "stop": "stop",
+          "accepted": true
+        }
+      ]
+    ],
+    "accepted": 3
+  },
+  {
+    "when": "2026-12-10T15:16:05+00:00",
+    "commit": "7f857e7",
+    "source_run": "ZAESqQf7z97U9fpuVrWCRJ",
+    "boundary": 240,
+    "max_step": null,
+    "cap": 1500,
+    "length_rule": "\nLength: write at most 300 tokens (about 225 words). Summaries that run long are discarded. Use terse bullets, merge related items, and drop routine or repeated output before dropping specifics such as paths, edits, errors and results.",
+    "ask_variant": null,
+    "payload_sha256": "8102e04fc550",
+    "tries": [
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 0,
+          "stop": "content_filter",
+          "accepted": false
+        },
+        {
+          "attempt": 2,
+          "counted_tokens": 0,
+          "stop": "content_filter",
+          "accepted": false
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 0,
+          "stop": "content_filter",
+          "accepted": false
+        },
+        {
+          "attempt": 2,
+          "counted_tokens": 0,
+          "stop": "content_filter",
+          "accepted": false
+        }
+      ],
+      [
+        {
+          "attempt": 1,
+          "counted_tokens": 0,
+          "stop": "content_filter",
+          "accepted": false
+        },
+        {
+          "attempt": 2,
+          "counted_tokens": 0,
+          "stop": "content_filter",
+          "accepted": false
+        }
+      ]
+    ],
+    "accepted": 0
+  }
+]
