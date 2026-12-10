@@ -13,7 +13,6 @@
       "title": "Reader-friendly plan"
     }
   ],
-  "export": "google-doc-2026-10-18.json",
+  "export": "google-doc-2026-10-18.json (raw export, removed from the repository before publication; available in Git history)",
   "note": "Markdown renders body paragraphs and native tables, retaining text-run links. Raw source preserves native formatting metadata. Source document unchanged."
 }
-
