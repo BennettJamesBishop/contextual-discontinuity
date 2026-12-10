@@ -25,3 +25,6 @@ data/
 *.eval
 *.eval.zip
 
+
+# Raw episode logs archived as evidence for the writeup (docs/evidence-log.md)
+!evidence/runs/*.eval

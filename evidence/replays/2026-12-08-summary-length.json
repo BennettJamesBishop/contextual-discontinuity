@@ -1,0 +1,602 @@
+{
+ "note": "Offline replays run on 2026-12-08 before scripts/replay_summary.py recorded results automatically. Token counts were transcribed from the console output of the replay runs; each try is one replay of the exact logged summary input (first attempt, then the retry if the first was over the cap). Later replays are appended to their own files by scripts/replay_summary.py.",
+ "experiments": [
+  {
+   "label": "cap1000-firmer-wording",
+   "source_run": "69JPPepvFubpkCK3KwkuLQ",
+   "boundary": 20,
+   "cap": 1000,
+   "asked_for": "\"at most 1000 tokens\" (hard limit wording)",
+   "merge_rule": "keep everything still accurate",
+   "commit": "41a995e",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1887,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1401,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1503,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1560,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1348,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 2134,
+      "accepted": false
+     }
+    ]
+   ],
+   "accepted": 0,
+   "n": 3
+  },
+  {
+   "label": "cap1000-ask-400-words",
+   "source_run": "69JPPepvFubpkCK3KwkuLQ",
+   "boundary": 20,
+   "cap": 1000,
+   "asked_for": "\"about 400 words\"",
+   "merge_rule": "keep everything still accurate",
+   "commit": "41a995e + local variant",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1279,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 982,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1215,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1006,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1197,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1145,
+      "accepted": false
+     }
+    ]
+   ],
+   "accepted": 1,
+   "n": 3
+  },
+  {
+   "label": "cap2000-state-cap",
+   "source_run": "69JPPepvFubpkCK3KwkuLQ",
+   "boundary": 20,
+   "cap": 2000,
+   "asked_for": "\"at most 2000 tokens\"",
+   "merge_rule": "keep everything still accurate",
+   "commit": "ca3182f-pre",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 2385,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 2201,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 2439,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 2353,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 2274,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 2061,
+      "accepted": false
+     }
+    ]
+   ],
+   "accepted": 0,
+   "n": 3
+  },
+  {
+   "label": "cap2000-ask-60pct",
+   "source_run": "69JPPepvFubpkCK3KwkuLQ",
+   "boundary": 20,
+   "cap": 2000,
+   "asked_for": "\"at most 1200 tokens\"",
+   "merge_rule": "keep everything still accurate",
+   "commit": "local variant",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1661,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 2022,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1429,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1513,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1737,
+      "accepted": true
+     }
+    ]
+   ],
+   "accepted": 4,
+   "n": 4
+  },
+  {
+   "label": "cap2000-ask-half",
+   "source_run": "69JPPepvFubpkCK3KwkuLQ",
+   "boundary": 20,
+   "cap": 2000,
+   "asked_for": "\"at most 1000 tokens\"",
+   "merge_rule": "keep everything still accurate",
+   "commit": "ca3182f",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1596,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1814,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1623,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1634,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1499,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1571,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1843,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1933,
+      "accepted": true
+     }
+    ]
+   ],
+   "accepted": 8,
+   "n": 8
+  },
+  {
+   "label": "k10-cap1000-ask-half-first-boundary",
+   "source_run": "69JPPepvFubpkCK3KwkuLQ",
+   "boundary": "10 (first 10 steps of the step-20 input)",
+   "cap": 1000,
+   "asked_for": "\"at most 500 tokens\"",
+   "merge_rule": "keep everything still accurate",
+   "commit": "9e0b6e9",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 871,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 774,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 877,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 836,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 986,
+      "accepted": true
+     }
+    ]
+   ],
+   "accepted": 5,
+   "n": 5
+  },
+  {
+   "label": "k10-merge-ask-half",
+   "source_run": "eWSnyuYct2DRqYp4iuuQk5",
+   "boundary": 20,
+   "cap": 1000,
+   "asked_for": "\"at most 500 tokens\"",
+   "merge_rule": "keep everything still accurate",
+   "commit": "9e0b6e9",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1283,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1113,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1333,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1169,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1281,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1172,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1317,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1349,
+      "accepted": false
+     }
+    ]
+   ],
+   "accepted": 0,
+   "n": 4
+  },
+  {
+   "label": "k10-merge-ask-35pct",
+   "source_run": "eWSnyuYct2DRqYp4iuuQk5",
+   "boundary": 20,
+   "cap": 1000,
+   "asked_for": "\"at most 350 tokens\"",
+   "merge_rule": "keep everything still accurate",
+   "commit": "9e0b6e9 + local variant",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1014,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1022,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1030,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1068,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1106,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1015,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1153,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1086,
+      "accepted": false
+     }
+    ]
+   ],
+   "accepted": 0,
+   "n": 4
+  },
+  {
+   "label": "k10-merge-new-rule-ask-half",
+   "source_run": "eWSnyuYct2DRqYp4iuuQk5",
+   "boundary": 20,
+   "cap": 1000,
+   "asked_for": "\"at most 500 tokens\"",
+   "merge_rule": "condense older entries first (new rule)",
+   "commit": "local, pre-5bfc145",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1236,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1347,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1418,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1395,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1283,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1107,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1263,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1405,
+      "accepted": false
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1397,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 1247,
+      "accepted": false
+     }
+    ]
+   ],
+   "accepted": 0,
+   "n": 5
+  },
+  {
+   "label": "k10-merge-new-rule-ask-30pct",
+   "source_run": "eWSnyuYct2DRqYp4iuuQk5",
+   "boundary": 20,
+   "cap": 1000,
+   "asked_for": "\"at most 300 tokens\"",
+   "merge_rule": "condense older entries first (new rule)",
+   "commit": "5bfc145",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 893,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 978,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1020,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 929,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 949,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 910,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 1054,
+      "accepted": false
+     },
+     {
+      "attempt": 2,
+      "counted_tokens": 847,
+      "accepted": true
+     }
+    ]
+   ],
+   "accepted": 6,
+   "n": 6
+  },
+  {
+   "label": "k10-new-rule-ask-30pct-first-boundary",
+   "source_run": "eWSnyuYct2DRqYp4iuuQk5",
+   "boundary": 10,
+   "cap": 1000,
+   "asked_for": "\"at most 300 tokens\"",
+   "merge_rule": "condense older entries first (new rule)",
+   "commit": "5bfc145",
+   "tries": [
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 712,
+      "accepted": true
+     }
+    ],
+    [
+     {
+      "attempt": 1,
+      "counted_tokens": 651,
+      "accepted": true
+     }
+    ]
+   ],
+   "accepted": 2,
+   "n": 2
+  }
+ ]
+}

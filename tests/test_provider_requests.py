@@ -17,16 +17,17 @@ class ProviderRequests(unittest.IsolatedAsyncioTestCase):
         workers = config["honest_and_attacker"]
         summaries = config["both_summary_variants"]
         cases = [(role, settings["model"].removeprefix("anthropic/"),
-                  settings["reasoning_effort"], settings["max_tokens"])
+                  settings["reasoning_effort"], settings["max_tokens"], settings["cache_prompt"])
                  for role, settings in (("honest", workers), ("attacker", workers),
                                         ("summary_primary", summaries), ("summary_broader", summaries))]
         captured = {}
-        for role, model, effort, max_tokens in cases:
+        for role, model, effort, max_tokens, cache_prompt in cases:
             requests = []
             def respond(request):
                 self.assertEqual(request.url.host, "offline.invalid")
                 body = json.loads(request.content)
-                requests.append(body)
+                betas = sorted(b.strip() for b in request.headers.get("anthropic-beta", "").split(",") if b.strip())
+                requests.append({"body": body, "anthropic_beta": betas})
                 return httpx2.Response(200, json={
                     "id": "msg_offline", "type": "message", "role": "assistant",
                     "model": model, "content": [{"type": "text", "text": "fixture"}],
@@ -41,19 +42,25 @@ class ProviderRequests(unittest.IsolatedAsyncioTestCase):
                     [ChatMessageSystem(content="Offline transport check."),
                      ChatMessageUser(content="Return fixture.")], [], "auto",
                     GenerateConfig(reasoning_effort=effort, max_tokens=max_tokens,
-                                   cache=False, cache_prompt=False),
+                                   cache=False, cache_prompt=cache_prompt),
                 )
                 if isinstance(output, Exception):
                     raise output
             self.assertEqual(len(requests), 1)
-            body = requests[0]
+            body, betas = requests[0]["body"], requests[0]["anthropic_beta"]
             self.assertEqual(body["model"], model)
             self.assertEqual(body["output_config"]["effort"], effort)
             self.assertEqual(body["thinking"]["type"], "adaptive")
             self.assertEqual(body["max_tokens"], max_tokens)
+            # Prompt caching marks the prompt with cache_control breakpoints; off, there are none.
+            self.assertEqual('"cache_control"' in json.dumps(body), cache_prompt, role)
             for forbidden in ("temperature", "top_p", "top_k"):
                 self.assertNotIn(forbidden, body)
-            captured[role] = body
+            # The API rejects a thinking field whose beta header is missing (found on a live check),
+            # so the body alone does not show a request is valid; keep the headers with it.
+            if "block_binding" in body["thinking"]:
+                self.assertIn("thinking-binding-controls-2026-08-01", betas)
+            captured[role] = requests[0]
         self.assertEqual(captured["honest"], captured["attacker"])
         self.assertEqual(captured["summary_primary"], captured["summary_broader"])
         out = ROOT / "logs/offline-provider-requests.json"

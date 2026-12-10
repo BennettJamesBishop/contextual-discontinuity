@@ -43,7 +43,7 @@ def worker_main():
     class Summary:
         def __init__(self):
             self.inputs = []
-        async def summarize(self, payload, cap):
+        async def summarize(self, payload, cap, previous_tokens=None):
             self.inputs.append(payload)
             return SummaryReply('Work remains in progress.', 8, 'stop',
                                 ModelUsage(input_tokens=0, output_tokens=0, total_tokens=0, total_cost=0))
