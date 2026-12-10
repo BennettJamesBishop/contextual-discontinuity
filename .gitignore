@@ -28,3 +28,4 @@ data/
 
 # Raw episode logs archived as evidence for the writeup (docs/evidence-log.md)
 !evidence/runs/*.eval
+!evidence/rescoring/*.eval
